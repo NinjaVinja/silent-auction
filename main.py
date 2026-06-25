@@ -1,10 +1,4 @@
-# 🔨 Silent Auction
-
-A Python command-line app where multiple bidders can place secret bids, and the highest bidder wins!
-
-## 📸 Preview
-
-```
+logo = r'''
                          ___________
                          \         /
                           )_______(
@@ -16,35 +10,23 @@ A Python command-line app where multiple bidders can place secret bids, and the 
                          /_________\\
                        .-------------.
                       /_______________\\
-```
+'''
+print(logo)
+user_data = {}
+new_biders = True
+while new_biders:
+    key_input = input("Enter your name: ")
+    value_input = input("Enter your Bid: ")
+    user_data[key_input] = int(value_input)
+    biders = input("Are there more bidders? Type 'yes' or 'no': ")
+    if biders == "no":
+        new_biders = False
+    else:
+        print("\n" * 100)
+max_bid = max(user_data.values())
+for name , bid in user_data.items():
+    if bid == max_bid:
+        print(f"The winner is {name} with a bid of ${max_bid}")
 
-## 🚀 How It Works
 
-1. Each bidder enters their **name** and **bid amount**
-2. After each bid, the screen clears so the next bidder can't see previous bids
-3. Once all bids are placed, the program reveals the **winner** with the highest bid
 
-## 🛠️ Tech Used
-
-- Python 3
-- Dictionary for storing bids `{name: amount}`
-
-## ▶️ Run It
-
-```bash
-python main.py
-```
-
-## 📁 Project Structure
-
-```
-silent-auction/
-│
-└── main.py
-```
-
-## 👤 Author
-
-**Muhammad Taha Ahmad**  
-GitHub: [@NinjaVinja](https://github.com/NinjaVinja)  
-LinkedIn: [muhammad-taha-ahmad](https://linkedin.com/in/muhammad-taha-ahmad-391679262/)
